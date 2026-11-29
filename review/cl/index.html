@@ -44,7 +44,7 @@
   <div id="lesson" class="lp-overlay" style="position:static"></div>
 </div>
 <script type="module">
-import { mountPlayer } from '/math/player.js?v=20261127c';
+import { mountPlayer } from '/math/player.js?v=20261129a';
 const V = new URLSearchParams(location.search).get('v') === 'before' ? 'before' : 'after';
 document.documentElement.classList.toggle('before', V === 'before');
 document.getElementById('tag').textContent = V === 'before' ? '改前' : '改后';

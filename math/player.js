@@ -352,7 +352,7 @@ export function mountPlayer(root, lesson, { onDone, doneLabel = '学完了', onC
         if (solved.has(i)) return;
         const v = box.querySelector('.lp-input').value.trim().replace(/\s+/g, '').replace(/，/g, ',');
         if (!v) return;
-        if (s.a.map(String).includes(v)) { box.querySelector('.lp-input').classList.add('ok'); box.querySelector('.lp-input').disabled = true; solvedNow(i, s.ok || '对啦！'); }
+        if (s.a.map((x) => String(x).replace(/\s+/g, '').replace(/，/g, ',')).includes(v)) { box.querySelector('.lp-input').classList.add('ok'); box.querySelector('.lp-input').disabled = true; solvedNow(i, s.ok || '对啦！'); }
         else { tries++; box.querySelector('.lp-input').classList.add('no'); setTimeout(() => box.querySelector('.lp-input')?.classList.remove('no'), 500); setSay(tries >= 2 && s.show ? s.show : (s.hint || '再算一算。')); }
       };
       box.querySelector('.lp-chk').onclick = check;
@@ -428,7 +428,7 @@ export function mountPlayer(root, lesson, { onDone, doneLabel = '学完了', onC
           if (solved.has(i)) return;
           const v = inp.value.trim().replace(/\s+/g, '').replace(/，/g, ',');
           if (!v) return;
-          if (s.a.map(String).includes(v)) { inp.classList.add('ok'); inp.disabled = true; solvedNow(i, s.ok || '对啦！这一类题你会了。'); }
+          if (s.a.map((x) => String(x).replace(/\s+/g, '').replace(/，/g, ',')).includes(v)) { inp.classList.add('ok'); inp.disabled = true; solvedNow(i, s.ok || '对啦！这一类题你会了。'); }
           else { tries++; inp.classList.add('no'); setTimeout(() => inp.classList.remove('no'), 500); setSay(tries >= 2 && s.show ? s.show : '照上面的思路，一环一环来。'); }
         };
         box.querySelector('.lp-chk').onclick = check;
